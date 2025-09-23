@@ -57,12 +57,12 @@ When using APIs, there are a few access models you should be aware of:
 * Anyone can make requests directly without authentication.
 * Great for beginners, testing, and quick prototypes
 * Limitation: may have stricter rate limits (e.g., requests per day/hour).
-Example: `https://open.er-api.com/v6/latest/USD`
+> Example: `https://open.er-api.com/v6/latest/USD`
 2. **Free API with Access Key**
 * Requires signing up for an API key, which is then included in each request.
 * Benefits: higher reliability, better request limits, and sometimes more data options.
 * Limitation: usually capped per month.
-Example: `https://v6.exchangerate-api.com/v6/YOUR-API-KEY/latest/USD`
+> Example: `https://v6.exchangerate-api.com/v6/YOUR-API-KEY/latest/USD`
 3. **Paid API (Subscription or Pay-as-You-Go)**
 * Requires a paid plan with an API provider.
 * Provides the highest reliability, enterprise-level support, advanced features (like historical data), and larger request limits.
