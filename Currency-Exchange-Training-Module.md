@@ -1,0 +1,154 @@
+# Welcome to the **Currency Exchange Training Module**!  
+
+In this session, you’ll build a .NET MAUI application that integrates a live exchange rate API.  
+This hands-on project will strengthen your understanding of APIs, JSON parsing, and UI integration.  
+
+
+---
+
+## Pre-Requisites for Training Module:
+* Basic Knowledge of C# programming
+* Familiarity with object-oriented programming (OOP) concepts
+* Installed Visual Studio 2022 with .NET Maui workload
+* Internet access to make API requests
+
+---
+
+## Table of Contents: 
+1. Training Module Overview
+2. Learning Objectives
+3. Introduction to API
+4. .NET Maui Starter Code
+5. Importing API
+6. Interpreting JSON Response
+7. Variables for Parsing/Storing Data
+8. Displaying API Response in the UI
+
+---
+
+## Training Module Overview
+In this training module, we will introduce REST APIs, teach how to make GET requests, and retrieve JSON-formatted data.  
+Students will learn how to initiate user-driven API requests by creating a Currency Converter .NET MAUI application using the ExchangeRate.API.  
+
+We will discuss how to parse the JSON data and store it into variables for further processing.  
+This module will give students the opportunity to practice filtering and formatting the response data, utilizing C# methods, to deploy dynamic results in the UI.  
+
+By the end of the module, students will understand how to:
+* Consume APIs
+* Apply OOP concepts within a .NET MAUI application
+* Interact with a responsive UI for desktop (with potential to extend to other platforms)
+
+--- 
+
+## Learning Objectives
+* Import and integrate an API into a .NET Maui application
+* Utilize Get requests for APIs, customized by user input, to retrieve data
+* Interpret API response data formats with the focus on JSON
+* Parse and store API data into C# variables for handling
+* Filter and format API response data for presentation on the application UI
+
+---
+
+## Introduction to API: 
+An API (Application Programming Interface) allows applications to exchange data. In this training, we’ll use the ExchangeRate API to fetch live currency exchange rates.
+
+When using APIs, there are a few access models you should be aware of:
+1. **Open API (No Key Required)**
+* Anyone can make requests directly without authentication.
+* Great for beginners, testing, and quick prototypes
+* Limitation: may have stricter rate limits (e.g., requests per day/hour).
+Example: `https://open.er-api.com/v6/latest/USD`
+2. **Free API with Access Key**
+* Requires signing up for an API key, which is then included in each request.
+* Benefits: higher reliability, better request limits, and sometimes more data options.
+* Limitation: usually capped per month.
+Example: `https://v6.exchangerate-api.com/v6/YOUR-API-KEY/latest/USD`
+3. **Paid API (Subscription or Pay-as-You-Go)**
+* Requires a paid plan with an API provider.
+* Provides the highest reliability, enterprise-level support, advanced features (like historical data), and larger request limits.
+
+In this module, we will start with the Open API so you don’t need to manage keys. Once you’re comfortable, you’ll see how easy it is to update your code to use an API key if your project grows and you need more reliability or higher request limits.
+
+---
+
+## .NET Maui Starter Code
+### Getting the Starter Project
+1. Clone the Repository
+[Link]
+2. Build the solution 
+
+### .NET MAUI Starter Code Overview
+The starter project provides a basic framework for a Currency Exchange application. 
+
+#### Files & Structure
+`MainPage.xaml` defines the user interface using a Grid inside a ScrollView. Key components include:
+* Entry for amount
+* From and To currency pickers
+* Submit/Convert button
+* Labels to display results
+* RoboHash image and name for visual feedback
+* JSON editor toggle for raw API response
+`MainPage.xaml.cs` handles logic for:
+* Parsing user input
+* Fetching exchange rates (placeholder logic provided initially)
+* Updating UI elements dynamically
+* Showing raw JSON response in a toggleable editor
+
+#### Placeholder Logic
+The starter code includes placeholder logic so students can run the app before connecting to a real API.
+[Screenshot]
+
+---
+
+## Importing API 
+We will use the [ExchangeRate API](https://www.exchangerate-api.com/) for real-time currency conversion. We’ll use `HttpClient` to send a GET request to the API endpoint.  
+
+**Example request:**
+
+---
+
+## Interpreting JSON Response
+
+**Example response:**
+`{`
+	`"result": "success",`
+	`"documentation": "https://www.exchangerate-api.com/docs",`
+	`"terms_of_use": "https://www.exchangerate-api.com/terms",`
+	`"time_last_update_unix": 1585267200,`
+	`"time_last_update_utc": "Fri, 27 Mar 2020 00:00:00 +0000",`
+	`"time_next_update_unix": 1585353700,`
+	`"time_next_update_utc": "Sat, 28 Mar 2020 00:00:00 +0000",`
+	`"base_code": "USD",`
+	`"conversion_rates": {`
+		`"USD": 1,`
+		`"AUD": 1.4817,`
+		`"BGN": 1.7741,`
+		`"CAD": 1.3168,`
+		`"CHF": 0.9774,`
+		`"CNY": 6.9454,`
+		`"EGP": 15.7361,`
+		`"EUR": 0.9013,`
+		`"GBP": 0.7679,`
+		`"...": 7.8536,`
+		`"...": 1.3127,`
+		`"...": 7.4722, etc. etc.`
+	`}`
+`}`
+
+**Key Properties:**
+* `result `→ Indicates whether the request was successful ("success") or if there was an error.
+* `documentation `→ URL to the official API documentation for further reference.
+* `terms_of_use `→ URL to the API terms of service.
+* `time_last_update_unix `/ time_last_update_utc → The timestamp of the most recent exchange rate update.
+* `time_next_update_unix `/ time_next_update_utc → When the next update is expected.
+* `base_code` → The reference currency from which all conversion rates are calculated (USD in this example).
+* `conversion_rates `→ A dictionary containing target currencies as keys and their corresponding exchange rate relative to base_code as values.
+
+---
+
+## Variables for Parsing/Storing Data
+
+
+---
+
+## Displaying API Response for UI
