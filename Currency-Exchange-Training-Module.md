@@ -74,7 +74,7 @@ In this module, we will start with the Open API so you don’t need to manage ke
 ## .NET Maui Starter Code
 ### Getting the Starter Project
 1. Clone the Repository
-[Link]
+[[text](https://github.com/MattIRL/CurrencyExchange)](https://github.com/MattIRL/CurrencyExchange)
 2. Build the solution 
 
 ### .NET MAUI Starter Code Overview
