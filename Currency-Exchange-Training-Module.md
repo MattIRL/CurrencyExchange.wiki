@@ -195,3 +195,47 @@ With our information stored and calculated, we can finally update the UI with ou
 ---
 
 ## RoboHash (For Fun)
+
+While trying to pick an API for this project, we came across the RoboHash API. It was far too simple to implement for the assignment, but we wanted to share it with you all the same.
+
+The [RoboHash API](https://robohash.org/) allows you to generate a random image of a robot based on the input URL. By requesting `https://www.robohash.org/{variable}.png`. Here is how we implemented it: <br />
+1. Update the existing `roboImage.Source` `<Image>` with the `convertedAmount` and `toCurrency` variables. <br />
+`roboImage.Source = $"https://www.robohash.org/{convertedAmount}{toCurrency}.png";` <br />
+2. Update the existing `roboImage.Text` with the `convertedAmount` and `toCurrency` variables as well. <br />
+`roboName.Text = $"This robot is named '{convertedAmount:F2} {toCurrency}'.";` <br />
+
+---
+
+## Updating the JSON text button
+
+We could just dump the contents of `response` into the `apiResponseEditor.Text`, but it's not very pretty. Let's do it so the text is formatted and easy to read.
+1. Since we've already parsed the JSON and filtered its `Root.Element`s, we just need to update the `apiResponseEditor.Text` in an organized way.
+`apiResponseEditor.Text = JsonSerializer.Serialize(`\
+`		root,`\
+`		new JsonSerializerOptions { WriteIndented = true }`\
+`);` <br />
+This serializes the existing `root` variable and applies the `JsonSerializerOptions` to write the text indented. <br />
+<br />
+Now our `Show/Hide JSON` displays the API response in an easy-to-read manner.
+
+---
+
+## Error Handling
+
+The app is working properly now... but what if the API format changes or the website goes down? We should add some error handling.
+1. Wrap the code starting with <br /> 
+`string url = $"https://open.er-api.com/v6/latest/{fromCurrency}";` <br />
+and ending with the `roboName.Text = $"This robot is named '{convertedAmount:F2} {toCurrency}'.";` <br />
+with a `try {}` block. <br />
+(This will have the app attempt to communicate with the API, and have an option to default to if it fails.) <br />
+2. Add a catch block with some error messaging. <br />
+`catch (Exception ex)`\
+`{`\
+`		CurrencyResult.Text = $"Error retrieving exchange rate: {ex.Message}";`\
+`}` <br/>
+
+---
+
+## Extra Credit:
+
+Take a look at the [RoboHash API](https://robohash.org/) and see if you can make it generate a monster, or a cat instead of the robot!
