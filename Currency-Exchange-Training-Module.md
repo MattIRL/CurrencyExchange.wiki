@@ -98,7 +98,9 @@ The starter project provides a basic framework for a Currency Exchange applicati
 #### Placeholder Logic
 The starter code includes placeholder logic, which allows students to run the app without errors before connecting to a real API.
 
-<img width="990" height="827" alt="image" src="https://github.com/user-attachments/assets/dcd38940-f686-4bdb-81ec-00d1f4cb7880" />
+<img width="914" height="711" alt="Placeholder code for OnSubmitCLicked method" src="https://github.com/user-attachments/assets/7079e2d4-3c7d-4154-b93d-1b3f5c8a9550" />
+
+
 
 ---
 
@@ -142,19 +144,20 @@ Update the `OnSubmitClicked` method to be async. <br />
 `				"CAD": 1.3168,`\
 `				"...": 7.8536,`\
 `				"...": 1.3127,`\
-`				"...": 7.4722, etc. etc.`\
+`				"...": 7.4722,`\
+`				etc. etc.`\
 `		}`\
 `}`
 
 **Key Properties:**
-* `result `→ Indicates whether the request was successful ("success") or if there was an error.
-* `provider`→ URL to the provider to show source documentation.
-* `documentation `→ URL to the official API documentation for further reference.
-* `terms_of_use `→ URL to the API terms of service.
-* `time_last_update_unix `/ time_last_update_utc → The timestamp of the most recent exchange rate update.
-* `time_next_update_unix `/ time_next_update_utc → When the next update is expected.
+* `result` → Indicates whether the request was successful ("success") or if there was an error.
+* `provider` → URL to the provider to show source documentation.
+* `documentation` → URL to the official API documentation for further reference.
+* `terms_of_use` → URL to the API terms of service.
+* `time_last_update_unix` / `time_last_update_utc` → The timestamp of the most recent exchange rate update.
+* `time_next_update_unix` / `time_next_update_utc` → When the next update is expected.
 * `base_code` → The reference currency from which all conversion rates are calculated (USD in this example).
-* `rates `→ A dictionary containing target currencies as keys and their corresponding exchange rate relative to base_code as values.
+* `rates` → A dictionary containing target currencies as keys and their corresponding exchange rate relative to base_code as values.
 
 ---
 
@@ -223,11 +226,10 @@ Now our `Show/Hide JSON` displays the API response in an easy-to-read manner.
 ## Error Handling
 
 The app is working properly now... but what if the API format changes or the website goes down? We should add some error handling.
-1. Wrap the code starting with <br /> 
-`string url = $"https://open.er-api.com/v6/latest/{fromCurrency}";` <br />
-and ending with the `roboName.Text = $"This robot is named '{convertedAmount:F2} {toCurrency}'.";` <br />
-with a `try {}` block. <br />
-(This will have the app attempt to communicate with the API, and have an option to default to if it fails.) <br />
+1. Wrap the code starting with `string url = $"https://open.er-api.com/v6/latest/{fromCurrency}";` <br />
+and ending with `roboName.Text = $"This robot is named '{convertedAmount:F2} {toCurrency}'.";` <br />
+in a `try {}` block. <br />
+(This will have the app attempt to communicate with the API, and have an option to fall back on if it fails.) <br />
 2. Add a catch block with some error messaging. <br />
 `catch (Exception ex)`\
 `{`\
