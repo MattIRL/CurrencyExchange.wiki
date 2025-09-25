@@ -67,7 +67,7 @@ When using APIs, there are a few access models you should be aware of:
 * Requires a paid plan with an API provider.
 * Provides the highest reliability, enterprise-level support, advanced features (like historical data), and larger request limits.
 
-In this module, we will start with the Open API so you don’t need to manage keys. Once you’re comfortable, you’ll see how easy it is to update your code to use an API key if your project grows and you need more reliability or higher request limits.
+In this module, we will start with the Open API, so you don’t need to manage keys. Once you’re comfortable, you’ll see how easy it is to update your code to use an API key if your project grows and you need more reliability or higher request limits.
 
 ---
 
@@ -75,7 +75,8 @@ In this module, we will start with the Open API so you don’t need to manage ke
 ### Getting the Starter Project
 1. Clone the Repository
 [https://github.com/MattIRL/CurrencyExchange](https://github.com/MattIRL/CurrencyExchange)
-2. Build the solution 
+2. Build the solution <br />
+(F6, or select Build Solution from the Build menu)
 
 ### .NET MAUI Starter Code Overview
 The starter project provides a basic framework for a Currency Exchange application. 
@@ -95,15 +96,33 @@ The starter project provides a basic framework for a Currency Exchange applicati
 * Showing raw JSON response in a toggleable editor
 
 #### Placeholder Logic
-The starter code includes placeholder logic so students can run the app before connecting to a real API.
-[Screenshot]
+The starter code includes placeholder logic, which allows students to run the app without errors before connecting to a real API.
+
+<img width="990" height="827" alt="image" src="https://github.com/user-attachments/assets/dcd38940-f686-4bdb-81ec-00d1f4cb7880" />
 
 ---
 
 ## Importing API 
-We will use the [ExchangeRate API](https://www.exchangerate-api.com/) for real-time currency conversion. We’ll use `HttpClient` to send a GET request to the API endpoint.  
+This training module utilizes the [ExchangeRate API](https://www.exchangerate-api.com/) for real-time currency conversion. 
+We’ll use `HttpClient` to send a GET request to the API endpoint.  
 
-**Example request:**
+1. Create an HttpClient variable for interacting with the API. <br />
+`private readonly HttpClient httpClient = new HttpClient();`\
+(This bit of code allows us to use the HttpClient class to connect to a specific url and receive a response.)<br />
+2. Place the API url into a variable, using the data from the `fromCurrency` picker <br />
+`string url = $"https://open.er-api.com/v6/latest/{fromCurrency}";`\
+(Inserting the fromCurrency variable allows the end user to select which currency they are starting with.) <br />
+3. Use the URL to query the API and store the `response` in a new variable. <br />
+`var response = await httpClient.GetStringAsync(url)` <br />
+4. Because this variable is using an `await` for the `httpClient.GetStringAsync()` method, we will need to make sure `OnSubmitClicked()` method is async as well. <br />
+Update the `OnSubmitClicked` method to be async. <br />
+`private async void OnSubmitClicked(object sender, EventArgs, e)`<br />
+5. Parse the Json response and save it to a new variable `doc`. <br/>
+`using var doc = JsonDocument.Parse(response);` <br />
+By putting `using` in front of the variable, it ensures the disposal of this variable as soon as it is out of scope. <br />
+The `JsonDocument.Parse()` method takes the string `response` and transforms it into a format C# can parse through. <br />
+6. Create a new variable of <br />
+`var rood = doc.RootElement;` <br />
 
 ---
 
