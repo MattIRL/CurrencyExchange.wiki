@@ -108,21 +108,16 @@ We’ll use `HttpClient` to send a GET request to the API endpoint.
 
 1. Create an HttpClient variable for interacting with the API. <br />
 `private readonly HttpClient httpClient = new HttpClient();`\
-(This bit of code allows us to use the HttpClient class to connect to a specific url and receive a response.)<br />
-2. Place the API url into a variable, using the data from the `fromCurrency` picker <br />
+(This bit of code allows us to use the HttpClient class to connect to a URL and receive a response.)<br />
+2. Place the API URL into a variable, using the data from the `fromCurrency` picker <br />
 `string url = $"https://open.er-api.com/v6/latest/{fromCurrency}";`\
 (Inserting the fromCurrency variable allows the end user to select which currency they are starting with.) <br />
 3. Use the URL to query the API and store the `response` in a new variable. <br />
 `var response = await httpClient.GetStringAsync(url)` <br />
-4. Because this variable is using an `await` for the `httpClient.GetStringAsync()` method, we will need to make sure `OnSubmitClicked()` method is async as well. <br />
+4. Because this variable is using an `await` for the `httpClient.GetStringAsync()` method, we will need to make sure the `OnSubmitClicked()` method is async as well. <br />
 Update the `OnSubmitClicked` method to be async. <br />
 `private async void OnSubmitClicked(object sender, EventArgs, e)`<br />
-5. Parse the Json response and save it to a new variable `doc`. <br/>
-`using var doc = JsonDocument.Parse(response);` <br />
-By putting `using` in front of the variable, it ensures the disposal of this variable as soon as it is out of scope. <br />
-The `JsonDocument.Parse()` method takes the string `response` and transforms it into a format C# can parse through. <br />
-6. Create a new variable of <br />
-`var rood = doc.RootElement;` <br />
+
 
 ---
 
@@ -145,11 +140,6 @@ The `JsonDocument.Parse()` method takes the string `response` and transforms it 
 `				"AUD": 1.4817,`\
 `				"BGN": 1.7741,`\
 `				"CAD": 1.3168,`\
-`				"CHF": 0.9774,`\
-`				"CNY": 6.9454,`\
-`				"EGP": 15.7361,`\
-`				"EUR": 0.9013,`\
-`				"GBP": 0.7679,`\
 `				"...": 7.8536,`\
 `				"...": 1.3127,`\
 `				"...": 7.4722, etc. etc.`\
@@ -158,24 +148,49 @@ The `JsonDocument.Parse()` method takes the string `response` and transforms it 
 
 **Key Properties:**
 * `result `→ Indicates whether the request was successful ("success") or if there was an error.
+* `provider`→ URL to the provider to show source documentation.
 * `documentation `→ URL to the official API documentation for further reference.
 * `terms_of_use `→ URL to the API terms of service.
 * `time_last_update_unix `/ time_last_update_utc → The timestamp of the most recent exchange rate update.
 * `time_next_update_unix `/ time_next_update_utc → When the next update is expected.
 * `base_code` → The reference currency from which all conversion rates are calculated (USD in this example).
-* `conversion_rates `→ A dictionary containing target currencies as keys and their corresponding exchange rate relative to base_code as values.
+* `rates `→ A dictionary containing target currencies as keys and their corresponding exchange rate relative to base_code as values.
 
 ---
 
 ## Variables for Parsing/Storing Data
 
+We will need to create variables to store our newly acquired API response.
+
+1. Parse the JSON response and save it to a new variable `doc`. <br/>
+`using var doc = JsonDocument.Parse(response);` <br />
+By putting `using` in front of the variable it ensures the disposal of this variable as soon as it is out of scope. <br />
+The `JsonDocument.Parse()` method takes the string `response` and transforms it into a format that C# can parse. <br />
+2. Create a new variable with the JSON information, allowing access to the root, or top-level, JSON objects/arrays/values.<br />
+`var root = doc.RootElement;` <br />
+Now we can use the `root` variable to get a response with information containing only data for `provider`, `time_last_update_unix`, etc.
 
 ---
 
 ## Displaying API Response for UI
 
-
-
+Now that we have our API response parsed and stored in accessible variables, we need to create some variables for the data we want to display. <br />
+1. Let's create a variable for the exchange rate in relation to our `toCurrency` selection. <br />
+`decimal exchangeRate = root.GetProperty("rates").GetProperty(toCurrency).GetDecimal();` <br />
+(This creates a decimal variable `exchangeRate` based on the `"rates"` property, selecting the `toCurrency` rate, and converting it to a decimal.) <br />
+2. We want to display information about where we are getting the exchange rate, so we need access to the `provider` property of our JSON. <br />
+`string? provider = root.GetProperty("provider").GetString();` <br />
+(This creates a nullable string variable `provider` and assigns the `"provider"` property information from the JSON file, converting it to a string.) <br />
+3. Next, we want to take that exchange rate, multiply it by the user input `amount`, and save it to a `convertedAmount` variable. <br />
+`decimal convertedAmount = amount * exchangeRate;` <br />
+(This calculation could be done in the application output, but since we have it displayed in multiple places, it's best practice to create a variable.)<br />
+With our information stored and calculated, we can finally update the UI with our API data. <br />
+1. Let's update the `CurrencyResult.Text` with the API response data variables. <br />
+`CurrencyResult.Text = $"{amount:F2} {fromCurrency} is worth {convertedAmount:F2} {toCurrency}.";` <br />
+(Here, we are updating the `CurrencyResult.Text` to show the starting amount, with 2 decimal places of accuracy, starting currency, converted amount, with 2 decimal places of accuracy, and the converted currency.
+2. Now we need to update the `AdditionalInfo.Text` with some more information from the API. <br />
+`AdditionalInfo.Text = $"\nThis is an Exchange rate of 1 : {exchangeRate:F4}" +` <br /> 
+`$"\nThis information is provided by\n{provider}";`<br />
 
 ---
 
