@@ -152,3 +152,10 @@ We will use the [ExchangeRate API](https://www.exchangerate-api.com/) for real-t
 ---
 
 ## Displaying API Response for UI
+
+
+
+
+---
+
+## RoboHash (For Fun)
