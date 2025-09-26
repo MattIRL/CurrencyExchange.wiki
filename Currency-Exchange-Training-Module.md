@@ -23,6 +23,10 @@ This hands-on project will strengthen your understanding of APIs, JSON parsing, 
 6. Interpreting JSON Response
 7. Variables for Parsing/Storing Data
 8. Displaying API Response in the UI
+9. RoboHash (For Fun)
+10. Updating the JSON text button
+11. Error Handling
+12. Extra Credit
 
 ---
 
@@ -212,7 +216,7 @@ The [RoboHash API](https://robohash.org/) allows you to generate a random image 
 ## Updating the JSON text button
 
 We could just dump the contents of `response` into the `apiResponseEditor.Text`, but it's not very pretty. Let's do it so the text is formatted and easy to read.
-1. Since we've already parsed the JSON and filtered its `Root.Element`s, we just need to update the `apiResponseEditor.Text` in an organized way.
+1. Since we've already parsed the JSON and filtered its `Root.Element`s, we just need to update the `apiResponseEditor.Text` in an organized way. <br />
 `apiResponseEditor.Text = JsonSerializer.Serialize(`\
 `		root,`\
 `		new JsonSerializerOptions { WriteIndented = true }`\
