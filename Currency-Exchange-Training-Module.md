@@ -34,11 +34,11 @@ This hands-on project will strengthen your understanding of APIs, JSON parsing, 
 In this training module, we will introduce REST APIs, teach how to make GET requests, and retrieve JSON-formatted data.  
 Students will learn how to initiate user-driven API requests by creating a Currency Converter .NET MAUI application using the ExchangeRate.API.  
 
-We will discuss how to parse the JSON data and store it into variables for further processing.  
+We will discuss how to parse the JSON data and store it in variables for further processing.  
 This module will give students the opportunity to practice filtering and formatting the response data, utilizing C# methods, to deploy dynamic results in the UI.  
 
 By the end of the module, students will understand how to:
-* Consume APIs
+* Ingest API responses
 * Apply OOP concepts within a .NET MAUI application
 * Interact with a responsive UI for desktop (with potential to extend to other platforms)
 
