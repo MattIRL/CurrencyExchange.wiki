@@ -242,6 +242,6 @@ in a `try {}` block. <br />
 
 ---
 
-## Extra Credit:
+## Extra Credit
 
 Take a look at the [RoboHash API](https://robohash.org/) and see if you can make it generate a monster, or a cat instead of the robot!
