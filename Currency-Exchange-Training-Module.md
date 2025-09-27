@@ -93,7 +93,8 @@ The starter project provides a basic framework for a Currency Exchange applicati
 * Labels to display results
 * RoboHash image and name for visual feedback
 * JSON editor toggle for raw API response
-`MainPage.xaml.cs` handles logic for:
+
+`MainPage.xaml.cs` handles logic for:<br/>
 * Parsing user input
 * Fetching exchange rates (placeholder logic provided initially)
 * Updating UI elements dynamically
