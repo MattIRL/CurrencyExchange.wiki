@@ -26,7 +26,8 @@ This hands-on project will strengthen your understanding of APIs, JSON parsing, 
 9. RoboHash (For Fun)
 10. Updating the JSON text button
 11. Error Handling
-12. Extra Credit
+12. Solution
+13. Extra Credit
 
 ---
 
