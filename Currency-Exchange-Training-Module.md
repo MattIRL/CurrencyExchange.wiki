@@ -1,6 +1,6 @@
 # Welcome to the **Currency Exchange Training Module**!  
 
-In this session, you’ll build a .NET MAUI application that integrates a live exchange rate API.  
+In this session, you’ll modify an existing .NET MAUI application to integrate a live exchange rate API.  
 This hands-on project will strengthen your understanding of APIs, JSON parsing, and UI integration.  
 
 
@@ -9,7 +9,7 @@ This hands-on project will strengthen your understanding of APIs, JSON parsing, 
 ## Pre-Requisites for Training Module:
 * Basic Knowledge of C# programming
 * Familiarity with object-oriented programming (OOP) concepts
-* Installed Visual Studio 2022 with .NET Maui workload
+* Installed Visual Studio 2022 with .NET MAUI workload
 * Internet access to make API requests
 
 ---
@@ -240,6 +240,20 @@ in a `try {}` block. <br />
 `{`\
 `		CurrencyResult.Text = $"Error retrieving exchange rate: {ex.Message}";`\
 `}` <br/>
+
+---
+
+## Solution
+
+<details>
+<summary>View Solution</summary>
+<br />
+Your final OnSubmitClicked method should look like this:
+<img width="1222" height="1484" alt="image" src="https://github.com/user-attachments/assets/ab1d6573-47a4-4d2f-a8aa-66a8d0e4b240" />
+
+A link to the final code can be found at [https://github.com/MattIRL/CurrencyExchange_Solution](https://github.com/MattIRL/CurrencyExchange_Solution)
+
+</details>
 
 ---
 
