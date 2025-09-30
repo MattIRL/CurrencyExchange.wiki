@@ -250,7 +250,7 @@ in a `try {}` block. <br />
 <summary>View Solution</summary>
 <br />
 Your final OnSubmitClicked method should look like this:
-<img width="1021" height="1388" alt="image" src="https://github.com/user-attachments/assets/97ed69b9-1e36-48fb-bf66-feee78c6d25f" />
+<img width="1011" height="1391" alt="image" src="https://github.com/user-attachments/assets/4a28b12b-7c94-4023-aa4d-c166d10935ce" />
 
 A link to the final code can be found at [https://github.com/MattIRL/CurrencyExchange_Solution](https://github.com/MattIRL/CurrencyExchange_Solution)
 
