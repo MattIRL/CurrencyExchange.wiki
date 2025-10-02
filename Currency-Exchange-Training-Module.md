@@ -258,6 +258,12 @@ A link to the final code can be found at [https://github.com/MattIRL/CurrencyExc
 
 ---
 
+## Assessment Quiz
+
+[Assessment Quiz] (https://forms.gle/T5KrfMsu8J8bVUmA6)
+
+---
+
 ## Extra Credit
 
 Take a look at the [RoboHash API](https://robohash.org/) and see if you can make it generate a monster, or a cat instead of the robot!
