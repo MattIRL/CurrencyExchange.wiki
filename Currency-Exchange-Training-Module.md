@@ -260,7 +260,7 @@ A link to the final code can be found at [https://github.com/MattIRL/CurrencyExc
 
 ## Assessment Quiz
 
-[Assessment Quiz] (https://forms.gle/T5KrfMsu8J8bVUmA6)
+[Assessment Quiz](https://forms.gle/T5KrfMsu8J8bVUmA6)
 
 ---
 
